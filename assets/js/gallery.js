@@ -78,8 +78,8 @@
     var v = el('video', className);
     v.playsInline = true;
     v.preload = item.poster ? 'none' : 'metadata';
-    if (item.poster) v.poster = item.poster;
-    v.src = item.src;
+    if (item.poster) v.poster = local(item.poster);
+    v.src = local(item.src);
     return v;
   }
 
@@ -107,7 +107,7 @@
       });
       open.addEventListener('pointerleave', function () { clip.pause(); });
     } else {
-      cover.appendChild(image(media[0].src, '', 'app-card__cover'));
+      cover.appendChild(image(local(media[0].src), '', 'app-card__cover'));
     }
 
     if (media.length) {
@@ -204,16 +204,16 @@
         v.setAttribute('aria-label', label);
         slide.appendChild(v);
       } else {
-        slide.appendChild(image(item.src, label));
+        slide.appendChild(image(local(item.src), label));
       }
       ui.track.appendChild(slide);
 
       var thumb = el('button', 'viewer__thumb');
       thumb.type = 'button';
       thumb.setAttribute('aria-label', label);
-      if (item.type !== 'video') thumb.appendChild(image(item.src, ''));
+      if (item.type !== 'video') thumb.appendChild(image(local(item.src), ''));
       else {
-        if (item.poster) thumb.appendChild(image(item.poster, ''));
+        if (item.poster) thumb.appendChild(image(local(item.poster), ''));
         thumb.appendChild(icon('video', 'viewer__play'));
       }
       thumb.addEventListener('click', function () { goTo(i); });
