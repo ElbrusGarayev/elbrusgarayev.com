@@ -63,6 +63,7 @@
     id: 'pulse-studio',
     name: 'PULSE Studio',
     platforms: ['macOS'],
+    icon: PULSE + 'icon.png',
     tagline: {
       en: 'A music workstation for the Mac',
       az: 'Mac üçün musiqi studiyası',
