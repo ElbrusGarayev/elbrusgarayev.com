@@ -1,5 +1,6 @@
 /* Elbrus Garayev — interactions
-   Theme · Navigation · Scroll reveal · Active section · Apps (Phase 2) */
+   Theme · Navigation · Scroll reveal · Active section
+   (the apps gallery lives in gallery.js) */
 (function () {
   'use strict';
 
@@ -168,53 +169,4 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(function (s) { activeObs.observe(s); });
   }
-
-  /* ---------- Apps (Phase 2) ----------
-     Add entries here, then un-hide #apps in index.html.
-     {
-       name: 'App Name',
-       description: 'One-line description.',
-       icon: 'assets/apps/app-name/icon.png',
-       screenshot: 'assets/apps/app-name/hero.png',
-       href: 'apps/app-name/',                 // dedicated detail page
-       platforms: ['iOS', 'Android', 'macOS', 'Windows'],
-       stores: [{ label: 'App Store', href: 'https://apps.apple.com/…' },
-                { label: 'Google Play', href: 'https://play.google.com/…' }]
-     }
-  */
-  var APPS = [];
-
-  function renderApps() {
-    var section = document.getElementById('apps');
-    var grid = document.querySelector('[data-app-grid]');
-    var tpl = document.getElementById('app-card-template');
-    if (!section || !grid || !tpl || !APPS.length) return;
-
-    APPS.forEach(function (app) {
-      var node = tpl.content.cloneNode(true);
-      node.querySelector('.app-card__link').href = app.href || '#';
-      node.querySelector('.app-card__name').textContent = app.name;
-      node.querySelector('.app-card__desc').textContent = app.description;
-      var icon = node.querySelector('.app-card__icon');
-      icon.src = app.icon; icon.alt = app.name + ' icon';
-      var shot = node.querySelector('.app-card__screenshot');
-      if (app.screenshot) { shot.src = app.screenshot; shot.alt = app.name + ' screenshot'; }
-      else { node.querySelector('.app-card__media').remove(); }
-
-      var plats = node.querySelector('.platforms');
-      (app.platforms || []).forEach(function (p) {
-        var li = document.createElement('li'); li.textContent = p; plats.appendChild(li);
-      });
-      var stores = node.querySelector('.store-links');
-      (app.stores || []).forEach(function (s) {
-        var a = document.createElement('a');
-        a.className = 'store-link'; a.href = s.href; a.textContent = s.label;
-        a.target = '_blank'; a.rel = 'noopener';
-        stores.appendChild(a);
-      });
-      grid.appendChild(node);
-    });
-    section.hidden = false;
-  }
-  renderApps();
 })();

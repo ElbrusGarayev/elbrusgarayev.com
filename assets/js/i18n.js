@@ -15,7 +15,8 @@
       'ui.themeToLight': 'Switch to light mode',
       'ui.themeToDark': 'Switch to dark mode',
       'ui.menuOpen': 'Open menu',
-      'ui.menuClose': 'Close menu'
+      'ui.menuClose': 'Close menu',
+      'apps.view': 'View photos and videos'
     },
 
     az: {
@@ -123,7 +124,12 @@
       'edu.3n': 'Backend inkişafı',
 
       'apps.title': 'Hazırladıqlarım.',
-      'apps.intro': 'Mobil tətbiqlər, developer alətləri və eksperimentlər — müstəqil şəkildə, produksiya sistemləri ilə eyni diqqətlə hazırlanıb.',
+      'apps.intro': 'Müstəqil hazırladığım tətbiqlər, developer alətləri və eksperimentlər. Şəkillərə və videolara baxın, sonra tətbiqi GitHub-dan yükləyin.',
+      'apps.view': 'Şəkil və videolara bax',
+      'apps.github': 'GitHub-dan yüklə',
+      'apps.close': 'Bağla',
+      'apps.prev': 'Əvvəlki',
+      'apps.next': 'Növbəti',
 
       'contact.title': 'Gəlin tanış olaq.',
       'contact.intro': 'Proqram mühəndisliyi, arxitektura və ya mənalı bir şey qurmaq barədə danışmaq istəyirsiniz? Əlaqə saxlamağınıza şad olaram.',
@@ -237,7 +243,12 @@
       'edu.3n': 'Backend-разработка',
 
       'apps.title': 'Что я создал.',
-      'apps.intro': 'Мобильные приложения, инструменты для разработчиков и эксперименты — созданные самостоятельно, с тем же вниманием, что и продакшн-системы.',
+      'apps.intro': 'Приложения, инструменты для разработчиков и эксперименты, которые я делаю самостоятельно. Посмотрите скриншоты и видео, а затем скачайте приложение с GitHub.',
+      'apps.view': 'Смотреть фото и видео',
+      'apps.github': 'Скачать с GitHub',
+      'apps.close': 'Закрыть',
+      'apps.prev': 'Назад',
+      'apps.next': 'Вперёд',
 
       'contact.title': 'Давайте знакомиться.',
       'contact.intro': 'Хотите обсудить разработку ПО, архитектуру или создать что-то значимое? Буду рад знакомству.',

@@ -79,7 +79,7 @@
         <a class="nav__link" href="#about" data-i18n="nav.about">About</a>
         <a class="nav__link" href="#experience" data-i18n="nav.experience">Experience</a>
         <a class="nav__link" href="#skills" data-i18n="nav.skills">Skills</a>
-        <span class="nav__link is-soon" aria-disabled="true">
+        <span class="nav__link is-soon" aria-disabled="true" data-apps-nav>
           <span data-i18n="nav.apps">Apps</span> <span class="pill pill--soon" data-i18n="nav.soon">Soon</span>
         </span>
         <a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a>
@@ -116,7 +116,7 @@
         <a class="mobile-menu__link" href="#about" data-i18n="nav.about">About</a>
         <a class="mobile-menu__link" href="#experience" data-i18n="nav.experience">Experience</a>
         <a class="mobile-menu__link" href="#skills" data-i18n="nav.skills">Skills</a>
-        <span class="mobile-menu__link is-soon" aria-disabled="true"><span data-i18n="nav.apps">Apps</span> <span class="pill pill--soon" data-i18n="nav.comingSoon">Coming soon</span></span>
+        <span class="mobile-menu__link is-soon" aria-disabled="true" data-apps-nav><span data-i18n="nav.apps">Apps</span> <span class="pill pill--soon" data-i18n="nav.comingSoon">Coming soon</span></span>
         <a class="mobile-menu__link" href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
     </div>
@@ -422,38 +422,53 @@
       </div>
     </section>
 
-    <!-- ============ APPS (Phase 2 — hidden until products are ready) ============
-         To launch: remove `hidden`, replace `.is-soon` nav items with real links,
-         and render cards from #app-card-template (see assets/js/main.js → renderApps). -->
+    <!-- ============ APPS ============
+         Filled from assets/js/apps.js. Stays hidden while that list is empty. -->
     <section class="section section--alt" id="apps" aria-labelledby="apps-title" hidden>
       <div class="container">
         <header class="section__header">
-          <p class="eyebrow" data-i18n="nav.apps">Apps</p>
-          <h2 class="section__title" id="apps-title" data-i18n="apps.title">Things I’ve Built.</h2>
-          <p class="section__intro" data-i18n="apps.intro">Mobile apps, developer tools, and experiments — built independently, with the same care as production systems.</p>
+          <p class="eyebrow reveal" data-i18n="nav.apps">Apps</p>
+          <h2 class="section__title reveal" id="apps-title" data-i18n="apps.title">Things I’ve Built.</h2>
+          <p class="section__intro reveal" data-i18n="apps.intro">Apps, developer tools, and experiments I build on my own. Browse the screenshots and videos, then get each one on GitHub.</p>
         </header>
         <div class="app-grid" data-app-grid></div>
       </div>
     </section>
 
-    <template id="app-card-template">
-      <article class="app-card">
-        <a class="app-card__link" href="#">
-          <div class="app-card__media"><img class="app-card__screenshot" alt="" loading="lazy"></div>
-          <div class="app-card__content">
-            <img class="app-card__icon" alt="" width="64" height="64">
-            <div>
-              <h3 class="app-card__name"></h3>
-              <p class="app-card__desc"></p>
-            </div>
-          </div>
-        </a>
-        <div class="app-card__footer">
-          <ul class="platforms" role="list" aria-label="Platforms"></ul>
-          <div class="store-links"></div>
+    <!-- App gallery viewer -->
+    <dialog class="viewer" data-viewer aria-labelledby="viewer-name">
+      <div class="viewer__panel">
+        <button class="icon-btn viewer__close" type="button" data-viewer-close data-i18n-aria="apps.close" aria-label="Close">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+
+        <div class="viewer__stage" data-viewer-stage>
+          <div class="viewer__track" data-viewer-track></div>
+          <button class="viewer__arrow viewer__arrow--prev" type="button" data-viewer-prev data-i18n-aria="apps.prev" aria-label="Previous">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>
+          </button>
+          <button class="viewer__arrow viewer__arrow--next" type="button" data-viewer-next data-i18n-aria="apps.next" aria-label="Next">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>
+          </button>
+          <span class="viewer__counter" data-viewer-counter aria-live="polite"></span>
         </div>
-      </article>
-    </template>
+        <div class="viewer__thumbs" data-viewer-thumbs></div>
+
+        <div class="viewer__info">
+          <div data-viewer-icon></div>
+          <div class="viewer__text">
+            <h3 class="viewer__name" id="viewer-name" data-viewer-name></h3>
+            <p class="viewer__tagline" data-viewer-tagline></p>
+            <div data-viewer-platforms></div>
+          </div>
+          <a class="btn btn--primary viewer__github" data-viewer-github href="https://github.com/ElbrusGarayev" target="_blank" rel="noopener">
+            <span data-i18n="apps.github">Get it on GitHub</span>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <p class="viewer__desc" data-viewer-desc></p>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ============ CONTACT ============ -->
     <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -506,6 +521,8 @@
   </footer>
 
   <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/apps.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
