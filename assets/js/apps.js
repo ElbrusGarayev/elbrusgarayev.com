@@ -22,6 +22,7 @@
    language falls back to en. */
 (function () {
   var DIR = 'assets/apps/snowdesk/';
+  var PULSE = 'assets/apps/pulse-studio/';
 
   window.APPS = [{
     id: 'snowdesk',
@@ -58,5 +59,34 @@
         alt: { en: 'Santa’s sleigh crossing the sky', az: 'Şaxta babanın kirşəsi səmadan keçir', ru: 'Сани Санты летят по небу' } }
     ],
     github: 'https://github.com/ElbrusGarayev/SnowDesk/releases/latest'
+  }, {
+    id: 'pulse-studio',
+    name: 'PULSE Studio',
+    platforms: ['macOS'],
+    tagline: {
+      en: 'A music workstation for the Mac',
+      az: 'Mac üçün musiqi studiyası',
+      ru: 'Музыкальная студия для Mac'
+    },
+    description: {
+      en: 'Make electronic music from scratch with a drum machine, piano roll, synths and effects, or start from one of three ready templates. Bring in your own audio, arrange it on the timeline, mix it and export to WAV. Everything stays on your Mac: no account, no cloud.\n\nFree early version for Macs with Apple silicon. The app is not notarized by Apple, so macOS blocks it the first time; the GitHub page explains how to open it.',
+      az: 'Zərb maşını, piano roll, sintezatorlar və effektlərlə sıfırdan elektron musiqi yaradın və ya üç hazır şablondan birindən başlayın. Öz audio fayllarınızı əlavə edin, taymlaynda düzün, miks edin və WAV formatında ixrac edin. Hər şey Mac-inizdə qalır: hesab və bulud yoxdur.\n\nPulsuz ilkin versiyadır, Apple silicon prosessorlu Mac-lar üçündür. Tətbiq Apple tərəfindən təsdiqlənmədiyi üçün macOS onu ilk dəfə bloklayır. Necə açmaq GitHub səhifəsində yazılıb.',
+      ru: 'Создавайте электронную музыку с нуля: драм-машина, piano roll, синтезаторы и эффекты. Или начните с одного из трёх готовых шаблонов. Добавляйте своё аудио, собирайте трек на таймлайне, сводите и экспортируйте в WAV. Всё остаётся на вашем Mac: без аккаунта и облака.\n\nБесплатная ранняя версия для Mac с Apple silicon. Приложение не заверено Apple, поэтому при первом запуске macOS его заблокирует; как открыть, написано на странице GitHub.'
+    },
+    media: [
+      { type: 'image', src: PULSE + 'timeline.jpg',
+        alt: { en: 'Timeline and mixer during playback', az: 'Oxutma zamanı taymlayn və mikşer', ru: 'Таймлайн и микшер во время воспроизведения' } },
+      { type: 'video', src: PULSE + 'demo.mp4', poster: PULSE + 'poster.jpg',
+        alt: { en: 'PULSE Studio playing a template, 30 seconds with sound', az: 'PULSE Studio şablon trek oxudur, səsli, 30 saniyə', ru: 'PULSE Studio играет шаблон, 30 секунд со звуком' } },
+      { type: 'image', src: PULSE + 'drums.jpg',
+        alt: { en: 'Drum sequencer', az: 'Zərb sekvensoru', ru: 'Драм-секвенсор' } },
+      { type: 'image', src: PULSE + 'piano.jpg',
+        alt: { en: 'Piano roll', az: 'Piano roll not redaktoru', ru: 'Нотный редактор piano roll' } },
+      { type: 'image', src: PULSE + 'synth.jpg',
+        alt: { en: 'Synth settings', az: 'Sintezator tənzimləmələri', ru: 'Настройки синтезатора' } },
+      { type: 'image', src: PULSE + 'effects.jpg',
+        alt: { en: 'EQ, delay and reverb on a track', az: 'Trekdə ekvalayzer, delay və reverb', ru: 'Эквалайзер, дилей и реверберация на дорожке' } }
+    ],
+    github: 'https://github.com/ElbrusGarayev/pulse-studio/releases/latest'
   }];
 })();
